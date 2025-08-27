@@ -1,4 +1,3 @@
-
 # User Management App
 
 This project is a React Native app (built with Expo) that demonstrates a complete login flow and user directory using the Reqres API. It includes secure authentication, a paginated user list, and a user detail view. The code is written in TypeScript and structured for scalability, maintainability, and testability.
@@ -8,23 +7,26 @@ This project is a React Native app (built with Expo) that demonstrates a complet
 ## ✅ Tester Quick Start (Sign-in & Use)
 
 ### 1) Install & Launch
+
 ```bash
 npm install
 npx expo install --fix   # aligns Expo-managed packages to SDK 53
 npm run start
 ```
+
 - Press **`a`** to open Android emulator, **`i`** for iOS simulator, or scan the QR in **Expo Go** on your device.
 
 ### 2) Sign in (no signup required)
+
 Use Reqres’ fixture credentials:
+
 - **Email:** `eve.holt@reqres.in`
 - **Password:** `cityslicka`
 
 This calls `POST https://reqres.in/api/login` and returns a token. Any other credentials will typically return a 400 (e.g., “user not found” / “missing password”).
 
-> **Demo mode (optional):** If you want the app to accept *any* non‑empty email/password during demos, you can enable the snippet shown later in this README (`src/services/api.ts`) and set `DEMO_MODE = true`.
-
 ### 3) Explore the app
+
 - **User List:** After login, you’ll land on the Users screen. Scroll to auto‑load the next page. Pull down to refresh.
 - **User Details:** Tap a user to view their avatar, name, and email.
 - **Offline check:** After loading users once, enable Airplane Mode → you’ll see an “Offline mode” banner and cached data. Opening a user detail that you’ve previously viewed also works offline.
@@ -47,6 +49,7 @@ Additional enhancements include offline caching (previously loaded user data is 
 ## Project Structure
 
 The code is organized into logical directories:
+
 - **`src/context`**: Context providers for global state (e.g., `AuthContext` manages authentication state).
 - **`src/navigation`**: Navigation setup using React Navigation (stack navigators for auth flow vs. main app).
 - **`src/screens`**: Screen components for Login, User List, and User Detail.
@@ -67,6 +70,7 @@ This app uses the React Context API for state management instead of Redux or Zus
 ## Offline Caching and Error Handling
 
 Network requests are encapsulated in the `src/services/api.ts` module. On network failure, the app falls back to cached data stored in AsyncStorage:
+
 - The user list is cached after each fetch; if the list fails to load (and cached data exists), the cached list is displayed with an "Offline mode" indicator.
 - Individual user details are cached on successful fetch, allowing the detail screen to show information when offline.
 
@@ -85,6 +89,7 @@ Skeleton loaders are used to improve perceived performance during data loading. 
 ## Accessibility
 
 Accessibility has been taken into account:
+
 - Interactive elements have appropriate roles and labels (e.g., the user list items are Pressables with accessibility labels combining the user's name and email, and hints to indicate they are actionable).
 - The login form inputs have labels and accessibility labels for screen readers. Error messages use `accessibilityRole="alert"` to ensure they're announced.
 - Color contrast is considered with the dark mode theme, and text sizes use readable defaults (which can further be adjusted by device accessibility settings if needed).
